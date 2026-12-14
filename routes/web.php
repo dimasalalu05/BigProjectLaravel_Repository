@@ -7,8 +7,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/', function () {
+    return redirect()->route('bundles.index');
 
-// Bundles routes
-Route::middleware(['auth'])->group(function () {
-    Route::resource('bundles', BundleController::class);
 });
+
+Route::resource('bundles', BundleController::class);
+
