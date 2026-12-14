@@ -28,7 +28,7 @@ class BundleController extends Controller
             })
             ->latest()
             ->paginate(10);
-        
+
         return view('bundles.index', compact('bundles', 'search', 'kategori'));
     }
 
@@ -63,7 +63,8 @@ class BundleController extends Controller
             $validatedData['gambar'] = $request->file('gambar')->store('bundles', 'public');
         }
 
-        $bundle = Bundle::create($validated);
+        // $bundle = Bundle::create($validated);
+        $bundle = Bundle::create($validatedData);
 
         $syncData = [];
         foreach ($validatedData['products'] as $product) {
@@ -72,7 +73,6 @@ class BundleController extends Controller
         $bundle->products()->sync($syncData);
 
         return redirect()->route('bundles.index')->with('success', 'Paket bundling berhasil ditambahkan!.');
-
     }
 
     public function show(Bundle $bundle)
@@ -135,7 +135,4 @@ class BundleController extends Controller
 
         return redirect()->route('bundles.index')->with('success', 'Paket bundling berhasil dihapus!.');
     }
-
-    
-
 }
