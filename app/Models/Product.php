@@ -1,3 +1,5 @@
+<?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -5,8 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     protected $fillable = [
-        'category_id', 'nama_produk', 'tingkat_kematangan',
-        'masa_simpan', 'harga', 'stok', 'gambar'
+        'category_id',
+        'nama_produk',
+        'tingkat_kematangan',
+        'masa_simpan',
+        'harga',
+        'stok',
+        'gambar',
     ];
 
     public function category()
@@ -16,6 +23,7 @@ class Product extends Model
 
     public function bundles()
     {
-        return $this->belongsToMany(Bundle::class, 'bundle_product')->withPivot('qty');
+        return $this->belongsToMany(Bundle::class, 'bundle_product')
+                    ->withPivot('qty');
     }
 }
