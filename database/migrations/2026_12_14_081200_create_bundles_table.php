@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('bundles', function (Blueprint $table) {
             $table->id();
             $table->string('kode_bundle')->unique();
+            $table->string('kode_bundle')->unique();
             $table->string('nama_bundle');
             $table->enum('kategori_kematangan', ['mentah', 'setengah_matang', 'matang', 'campuran']);
             $table->text('deskripsi')->nullable();
