@@ -11,15 +11,19 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Menjalankan seluruh seeder aplikasi.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
+        // Membuat akun pengguna untuk kebutuhan pengujian.
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+        ]);
+
+        // Memasukkan data simulasi produk dan bundling.
+        $this->call([
+            DemoCatalogSeeder::class,
         ]);
     }
 }
