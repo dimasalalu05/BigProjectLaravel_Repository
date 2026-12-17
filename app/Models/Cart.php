@@ -13,16 +13,19 @@ class Cart extends Model
         'status',
     ];
 
+    // Relasi keranjang dengan pengguna
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    // Relasi keranjang dengan detail barang
     public function items(): HasMany
     {
         return $this->hasMany(CartItem::class);
     }
 
+    // Menghitung total harga keranjang
     public function getTotalAttribute(): float
     {
         return (float) $this->items->sum(

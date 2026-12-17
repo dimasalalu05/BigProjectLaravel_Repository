@@ -7,16 +7,11 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
-
 use Illuminate\Validation\Rule;
-
 
 class BundleController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-
+    // Menampilkan daftar paket bundling milik Mitra
     public function index(Request $request)
     {
         $mitra = Auth::user()->mitra;
@@ -45,14 +40,9 @@ class BundleController extends Controller
         return view('bundles.index', compact('bundles', 'search', 'kategori'));
     }
 
-
-
-    /**
-     * Show the form for creating a new resource.
-     */
+    // Menampilkan form untuk menambahkan paket bundling
     public function create()
     {
-
         // $products = Product::all();
         // return view('bundles.create', compact('products'));
 
@@ -62,14 +52,13 @@ class BundleController extends Controller
             return redirect()->route('mitra.register');
         }
 
+        // Mengambil produk milik Mitra yang sedang login
         $products = $mitra->products()->get();
 
         return view('bundles.create', compact('products'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Menyimpan paket bundling baru
     public function store(Request $request)
     {
         $mitra = Auth::user()->mitra;
@@ -78,6 +67,7 @@ class BundleController extends Controller
             return redirect()->route('mitra.register');
         }
 
+        // Memeriksa data yang dikirim dari form
         $validatedData = $request->validate([
             'kode_bundle' => 'required|unique:bundles,kode_bundle',
             'nama_bundle' => 'required|string|max:255',
@@ -97,18 +87,19 @@ class BundleController extends Controller
             'products.*.qty' => 'required|integer|min:1',
         ]);
 
+        // Menyimpan gambar jika ada
         if ($request->hasFile('gambar')) {
             $validatedData['gambar'] = $request->file('gambar')->store('bundles', 'public');
         }
 
-        // Pisahkan data produk dari data bundle
+        // Memisahkan data produk dari data bundle
         $products = $validatedData['products'];
         unset($validatedData['products']);
 
-        // Simpan bundle sebagai milik mitra yang login
+        // Menyimpan bundle sebagai milik Mitra yang login
         $bundle = $mitra->bundles()->create($validatedData);
 
-        // Hubungkan produk dengan bundle
+        // Menghubungkan produk dengan bundle beserta jumlahnya
         $syncData = [];
 
         foreach ($products as $product) {
@@ -123,12 +114,15 @@ class BundleController extends Controller
             ->with('success', 'Paket bundling berhasil ditambahkan!');
     }
 
+    // Menampilkan detail paket bundling
     public function show(Bundle $bundle)
     {
         $bundle->load('products');
+
         return view('bundles.show', compact('bundle'));
     }
 
+    // Menampilkan form untuk mengedit paket bundling
     // public function edit(Bundle $bundle)
     // {
     //     $products = Product::all();
@@ -144,28 +138,28 @@ class BundleController extends Controller
             return redirect()->route('mitra.register');
         }
 
+        // Mengambil bundle milik Mitra berdasarkan ID
         $bundle = $mitra->bundles()->with('products')->findOrFail($id);
 
+        // Mengambil produk milik Mitra yang sedang login
         $products = $mitra->products()->get();
 
         return view('bundles.edit', compact('bundle', 'products'));
     }
 
-    /**
-     * Display the specified resource.
-     */
+    // Memperbarui data paket bundling
     public function update(Request $request, $id)
     {
-
         $mitra = Auth::user()->mitra;
 
         if (!$mitra) {
             return redirect()->route('mitra.register');
         }
 
-        // Pastikan bundle merupakan milik mitra yang login
+        // Memastikan bundle merupakan milik Mitra yang login
         $bundle = $mitra->bundles()->findOrFail($id);
 
+        // Memeriksa data yang akan diperbarui
         $validated = $request->validate([
             'kode_bundle' => 'required|unique:bundles,kode_bundle,' . $bundle->id,
             'nama_bundle' => 'required|string|max:255',
@@ -187,13 +181,16 @@ class BundleController extends Controller
             'products.*.qty' => 'required|integer|min:1',
         ]);
 
+        // Mengganti gambar jika ada gambar baru
         if ($request->hasFile('gambar')) {
             $validated['gambar'] = $request->file('gambar')->store('bundles', 'public');
         }
 
+        // Memisahkan data produk dari data bundle
         $products = $validated['products'];
         unset($validated['products']);
 
+        // Memperbarui data bundle
         $bundle->update($validated);
 
         $syncData = [];
@@ -202,6 +199,7 @@ class BundleController extends Controller
         //     $syncData[$product['id']] = ['qty' => $product['qty']];
         // }
 
+        // Memperbarui hubungan produk dengan bundle
         foreach ($products as $product) {
             $syncData[$product['id']] = [
                 'qty' => $product['qty']
@@ -213,16 +211,18 @@ class BundleController extends Controller
         return redirect()->route('bundles.index')->with('success', 'Paket bundling berhasil diperbarui!.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    // Menghapus paket bundling
     public function destroy(Bundle $bundle)
     {
+        // Menghapus gambar dari penyimpanan jika ada
         if ($bundle->gambar) {
             Storage::disk('public')->delete($bundle->gambar);
         }
 
+        // Menghapus hubungan bundle dengan produk
         $bundle->products()->detach();
+
+        // Menghapus data bundle
         $bundle->delete();
 
         return redirect()->route('bundles.index')->with('success', 'Paket bundling berhasil dihapus!.');

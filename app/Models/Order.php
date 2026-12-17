@@ -27,6 +27,7 @@ class Order extends Model
         'notes',
     ];
 
+    // Mengatur tipe data nominal pesanan
     protected function casts(): array
     {
         return [
@@ -37,16 +38,19 @@ class Order extends Model
         ];
     }
 
+    // Relasi pesanan dengan pengguna
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    // Relasi pesanan dengan detail barang
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
     }
 
+    // Relasi pesanan dengan pembayaran
     public function payment(): HasOne
     {
         return $this->hasOne(Payment::class);

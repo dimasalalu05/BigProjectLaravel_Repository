@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    // Menampilkan daftar produk milik mitra
+    // Menampilkan daftar produk milik Mitra
     public function index()
     {
         $mitra = Auth::user()->mitra;
@@ -23,7 +23,7 @@ class ProductController extends Controller
         return view('mitras.products.index', compact('products'));
     }
 
-    // Menampilkan formulir tambah produk
+    // Menampilkan form tambah produk
     public function create()
     {
         $mitra = Auth::user()->mitra;
@@ -32,6 +32,7 @@ class ProductController extends Controller
             return redirect()->route('mitra.register');
         }
 
+        // Mengambil daftar kategori untuk pilihan produk
         $categories = Category::orderBy('nama_kategori')->get();
 
         return view('mitras.products.create', compact('categories'));
@@ -46,6 +47,7 @@ class ProductController extends Controller
             return redirect()->route('mitra.register');
         }
 
+        // Memeriksa data produk sebelum disimpan
         $validated = $request->validate([
             'nama_produk' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
@@ -56,12 +58,13 @@ class ProductController extends Controller
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
+        // Menyimpan gambar produk jika ada
         if ($request->hasFile('gambar')) {
             $validated['gambar'] = $request->file('gambar')
                 ->store('products', 'public');
         }
 
-        // Produk otomatis menjadi milik mitra yang login
+        // Produk otomatis menjadi milik Mitra yang login
         $mitra->products()->create($validated);
 
         return redirect()
@@ -69,8 +72,7 @@ class ProductController extends Controller
             ->with('success', 'Produk berhasil ditambahkan!');
     }
 
-
-    // Menampilkan formulir edit produk
+    // Menampilkan form edit produk
     public function edit($id)
     {
         $mitra = Auth::user()->mitra;
@@ -79,6 +81,7 @@ class ProductController extends Controller
             return redirect()->route('mitra.register');
         }
 
+        // Mengambil produk milik Mitra berdasarkan ID
         $product = $mitra->products()->findOrFail($id);
 
         $categories = Category::orderBy('nama_kategori')->get();
@@ -86,7 +89,7 @@ class ProductController extends Controller
         return view('mitras.products.edit', compact('product', 'categories'));
     }
 
-    // Memperbarui produk
+    // Memperbarui data produk
     public function update(Request $request, $id)
     {
         $mitra = Auth::user()->mitra;
@@ -95,8 +98,10 @@ class ProductController extends Controller
             return redirect()->route('mitra.register');
         }
 
+        // Memastikan produk yang diubah milik Mitra yang login
         $product = $mitra->products()->findOrFail($id);
 
+        // Memeriksa data produk yang akan diperbarui
         $validated = $request->validate([
             'nama_produk' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
@@ -107,6 +112,7 @@ class ProductController extends Controller
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
+        // Mengganti gambar lama jika ada gambar baru
         if ($request->hasFile('gambar')) {
             // Hapus gambar lama
             if ($product->gambar) {
@@ -133,8 +139,10 @@ class ProductController extends Controller
             return redirect()->route('mitra.register');
         }
 
+        // Mengambil produk milik Mitra yang sedang login
         $product = $mitra->products()->findOrFail($id);
 
+        // Menghapus gambar produk jika ada
         if ($product->gambar) {
             Storage::disk('public')->delete($product->gambar);
         }

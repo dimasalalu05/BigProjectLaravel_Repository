@@ -1,56 +1,3 @@
-{{-- @extends('layouts.app')
-
-@section('title', 'Dashboard Mitra')
-
-@section('content')
-    <div class="mb-6">
-        <h2 class="text-2xl font-bold">Dashboard Mitra</h2>
-        <p class="text-gray-600">Selamat datang di halaman pengelolaan toko Anda.</p>
-    </div>
-
-    <div class="bg-white border rounded-lg p-6 mb-6">
-        <h3 class="text-lg font-semibold mb-3">Informasi Toko</h3>
-
-        @if ($mitra->foto)
-            <img src="{{ asset('storage/' . $mitra->foto) }}" alt="Foto Toko" class="w-24 h-24 object-cover rounded mb-4">
-        @endif
-
-        <p><strong>Nama Toko:</strong> {{ $mitra->nama_toko }}</p>
-        <p><strong>Alamat:</strong> {{ $mitra->alamat }}</p>
-        <p><strong>Deskripsi:</strong> {{ $mitra->deskripsi ?? '-' }}</p>
-    </div>
-
-    <div class="grid grid-cols-2 gap-4 mb-6">
-        <div class="bg-white border rounded-lg p-5">
-            <p class="text-gray-600">Jumlah Produk</p>
-            <p class="text-2xl font-bold">{{ $jumlahProduk }}</p>
-        </div>
-
-        <div class="bg-white border rounded-lg p-5">
-            <p class="text-gray-600">Jumlah Bundle</p>
-            <p class="text-2xl font-bold">{{ $jumlahBundle }}</p>
-        </div>
-    </div>
-
-    <div class="bg-white border rounded-lg p-6">
-        <h3 class="font-semibold mb-4">Pengelolaan Toko</h3>
-
-        <a href="{{ route('produk-mitra.index') }}" class="text-green-700 hover:underline">
-            Kelola Produk
-        </a>
-
-        <a href="{{ route('bundles.index') }}" class="text-green-700 hover:underline">
-            Kelola Bundle
-        </a>
-
-        <p class="text-gray-600">
-            Di sini nantinya Anda dapat mengelola produk dan bundle yang dijual.
-        </p>
-    </div>
-@endsection --}}
-
-
-
 @extends('layouts.app')
 
 @section('title', 'Dashboard Mitra')
@@ -59,7 +6,7 @@
 
     <div class="space-y-7">
 
-        {{-- Header Dashboard --}}
+        {{-- Header dashboard --}}
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <p class="text-sm font-medium text-green-700 mb-1">
@@ -75,6 +22,7 @@
                 </p>
             </div>
 
+            {{-- Tombol kembali ke halaman utama --}}
             <a href="{{ route('home') }}"
                 class="inline-flex items-center justify-center gap-2 bg-white border border-gray-300 text-gray-700 px-4 py-2.5 rounded-lg hover:bg-gray-50 transition">
                 <span>&larr;</span>
@@ -82,11 +30,10 @@
             </a>
         </div>
 
-
-        {{-- Statistik --}}
+        {{-- Statistik jumlah produk dan bundling --}}
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
-            {{-- Jumlah Produk --}}
+            {{-- Jumlah produk milik Mitra --}}
             <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <div>
@@ -112,7 +59,7 @@
                 </div>
             </div>
 
-            {{-- Jumlah Bundle --}}
+            {{-- Jumlah paket bundling milik Mitra --}}
             <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <div>
@@ -140,8 +87,7 @@
 
         </div>
 
-
-        {{-- Informasi Toko --}}
+        {{-- Informasi toko Mitra --}}
         <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
 
             <div class="px-6 py-4 border-b border-gray-100">
@@ -156,7 +102,7 @@
 
             <div class="p-6 flex flex-col sm:flex-row gap-6">
 
-                {{-- Foto Toko --}}
+                {{-- Menampilkan foto toko atau inisial nama toko --}}
                 <div class="shrink-0">
                     @if ($mitra->foto)
                         <img src="{{ asset('storage/' . $mitra->foto) }}" alt="Foto {{ $mitra->nama_toko }}"
@@ -170,7 +116,7 @@
                     @endif
                 </div>
 
-                {{-- Detail Toko --}}
+                {{-- Detail informasi toko --}}
                 <div class="flex-1 space-y-3">
 
                     <div>
@@ -198,8 +144,7 @@
             </div>
         </div>
 
-
-        {{-- Pengelolaan Toko --}}
+        {{-- Menu pengelolaan toko --}}
         <div>
             <div class="mb-4">
                 <h3 class="text-xl font-bold text-gray-800">
@@ -211,9 +156,9 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 
-                {{-- Kelola Produk --}}
+                {{-- Menu pengelolaan produk --}}
                 <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
                     <div class="w-11 h-11 bg-green-50 rounded-lg flex items-center justify-center mb-4">
                         <svg class="w-6 h-6 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -238,8 +183,7 @@
                     </a>
                 </div>
 
-
-                {{-- Kelola Bundle --}}
+                {{-- Menu pengelolaan paket bundling --}}
                 <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
                     <div class="w-11 h-11 bg-amber-50 rounded-lg flex items-center justify-center mb-4">
                         <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -260,6 +204,31 @@
                     <a href="{{ route('bundles.index') }}"
                         class="inline-flex items-center gap-2 bg-green-700 text-white px-4 py-2.5 rounded-lg text-sm hover:bg-green-800 transition">
                         Kelola Bundle
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+
+                {{-- Menu pengelolaan kategori --}}
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+                    <div class="w-11 h-11 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </div>
+
+                    <h4 class="font-bold text-gray-800 text-lg">
+                        Kelola Kategori
+                    </h4>
+
+                    <p class="text-sm text-gray-500 mt-2 mb-5 leading-relaxed">
+                        Tambahkan, edit, dan hapus kategori produk
+                        yang digunakan oleh seluruh Mitra.
+                    </p>
+
+                    <a href="{{ route('categories.index') }}"
+                        class="inline-flex items-center gap-2 bg-green-700 text-white px-4 py-2.5 rounded-lg text-sm hover:bg-green-800 transition">
+                        Kelola Kategori
                         <span>&rarr;</span>
                     </a>
                 </div>

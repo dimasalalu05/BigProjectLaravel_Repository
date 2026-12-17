@@ -6,29 +6,65 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+    // Membuat tabel pesanan
     public function up(): void
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+
+            // Relasi pengguna
+            $table->foreignId('user_id')
+                ->nullable()
+                ->constrained('users')
+                ->nullOnDelete();
+
+            // Nomor pesanan
             $table->string('kode_invoice')->unique();
+            $table->string('order_number')->nullable()->unique();
+
+            // Data pembeli
             $table->string('nama_pembeli');
             $table->string('no_hp');
             $table->text('alamat_pengiriman');
-            $table->foreignId('product_id')->nullable()->constrained()->nullOnDelete();
-            $table->foreignId('bundle_id')->nullable()->constrained()->nullOnDelete();
+
+            // Data checkout
+            $table->string('recipient_name')->nullable();
+            $table->string('phone_number')->nullable();
+            $table->text('shipping_address')->nullable();
+
+            // Relasi produk atau paket bundling
+            $table->foreignId('product_id')
+                ->nullable()
+                ->constrained('products')
+                ->nullOnDelete();
+
+            $table->foreignId('bundle_id')
+                ->nullable()
+                ->constrained('bundles')
+                ->nullOnDelete();
+
+            // Informasi harga dan jumlah
             $table->integer('qty')->default(1);
             $table->integer('total_harga');
-            $table->enum('status', ['pending', 'diproses', 'dikirim', 'selesai'])->default('pending');
+            $table->decimal('subtotal', 12, 2)->default(0);
+            $table->decimal('shipping_cost', 12, 2)->default(0);
+            $table->decimal('total_amount', 12, 2)->default(0);
+
+            // Status dan catatan pesanan
+            $table->enum('status', [
+                'pending',
+                'diproses',
+                'dikirim',
+                'selesai'
+            ])->default('pending');
+
+            $table->text('notes')->nullable();
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+    // Menghapus tabel pesanan
     public function down(): void
     {
         Schema::dropIfExists('orders');

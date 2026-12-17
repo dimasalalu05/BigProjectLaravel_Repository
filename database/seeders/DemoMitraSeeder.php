@@ -13,7 +13,7 @@ class DemoMitraSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Membuat akun Mitra Demo
+        // Membuat akun Mitra contoh
         $user = User::firstOrCreate(
             ['email' => 'mitra@jajanandaerah.test'],
             [
@@ -22,7 +22,7 @@ class DemoMitraSeeder extends Seeder
             ]
         );
 
-        // 2. Membuat profil toko
+        // Membuat profil toko Mitra
         $mitra = Mitra::firstOrCreate(
             ['user_id' => $user->id],
             [
@@ -32,15 +32,15 @@ class DemoMitraSeeder extends Seeder
             ]
         );
 
-        // 3. Menghubungkan produk lama ke Mitra Demo
+        // Menghubungkan produk yang belum memiliki Mitra
         Product::whereNull('mitra_id')->update([
             'mitra_id' => $mitra->id,
         ]);
 
-        // 4. Mengambil produk milik Mitra Demo
+        // Mengambil produk milik Mitra
         $products = $mitra->products()->get();
 
-        // Jika belum ada produk, buat 20 produk tambahan
+        // Membuat 20 produk jika Mitra belum memiliki produk
         if ($products->isEmpty()) {
             Product::factory()
                 ->count(20)
@@ -51,7 +51,7 @@ class DemoMitraSeeder extends Seeder
             $products = $mitra->products()->get();
         }
 
-        // 5. Membuat 5 paket bundling jika belum ada
+        // Membuat 5 paket bundling jika belum tersedia
         if ($mitra->bundles()->doesntExist() && $products->count() >= 2) {
             $bundles = Bundle::factory()
                 ->count(5)
@@ -59,7 +59,7 @@ class DemoMitraSeeder extends Seeder
                     'mitra_id' => $mitra->id,
                 ]);
 
-            // 6. Mengisi setiap bundling dengan 2-4 produk
+            // Memasukkan 2-4 produk ke setiap paket bundling
             foreach ($bundles as $bundle) {
                 $jumlahProduk = min(rand(2, 4), $products->count());
 

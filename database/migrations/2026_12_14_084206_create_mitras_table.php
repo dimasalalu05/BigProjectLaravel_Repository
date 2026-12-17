@@ -6,11 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    // Membuat tabel Mitra
     public function up(): void
     {
         Schema::create('mitras', function (Blueprint $table) {
             $table->id();
 
+            // Relasi ke tabel User
             $table->foreignId('user_id')
                 ->unique()
                 ->constrained()
@@ -25,6 +27,7 @@ return new class extends Migration
         });
     }
 
+    // Menghapus tabel Mitra
     public function down(): void
     {
         Schema::dropIfExists('mitras');

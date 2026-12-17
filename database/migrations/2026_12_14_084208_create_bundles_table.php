@@ -6,28 +6,35 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+    // Membuat tabel paket bundling
     public function up(): void
     {
         Schema::create('bundles', function (Blueprint $table) {
             $table->id();
-            $table->string('kode_bundle')->unique();
+
+            $table->foreignId('mitra_id')
+                ->nullable()
+                ->constrained('mitras')
+                ->cascadeOnDelete();
+
             $table->string('kode_bundle')->unique();
             $table->string('nama_bundle');
-            $table->enum('kategori_kematangan', ['mentah', 'setengah_matang', 'matang', 'campuran']);
+            $table->enum('kategori_kematangan', [
+                'mentah',
+                'setengah_matang',
+                'matang',
+                'campuran'
+            ]);
             $table->text('deskripsi')->nullable();
             $table->integer('harga_bundle');
             $table->integer('stok')->default(0);
             $table->string('gambar')->nullable();
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+    // Menghapus tabel paket bundling
     public function down(): void
     {
         Schema::dropIfExists('bundles');

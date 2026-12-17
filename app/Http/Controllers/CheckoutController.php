@@ -14,6 +14,7 @@ use Illuminate\Validation\ValidationException;
 
 class CheckoutController extends Controller
 {
+    // Menampilkan halaman checkout
     public function index()
     {
         $cart = Cart::with('items')
@@ -28,6 +29,7 @@ class CheckoutController extends Controller
         $items = $cart->items;
         $total = 0;
 
+        // Memeriksa barang dan menghitung total belanja
         foreach ($items as $item) {
             if ($item->item_type === 'product') {
                 $catalogItem = Product::find($item->item_id);
@@ -61,6 +63,7 @@ class CheckoutController extends Controller
         return view('checkout.index', compact('cart', 'items', 'total'));
     }
 
+    // Membuat pesanan dari keranjang belanja
     public function store(Request $request)
     {
         // Validasi data penerima
@@ -92,6 +95,7 @@ class CheckoutController extends Controller
                 ]);
             }
 
+            // Membuat nomor invoice
             $invoice = 'INV-' . now()->format('Ymd') . '-' .
                 strtoupper(Str::random(8));
 

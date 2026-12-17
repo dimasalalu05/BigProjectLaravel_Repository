@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun admin
+        // Membuat akun admin
         User::updateOrCreate(
             ['email' => 'admin@jajanan.test'],
             [
@@ -21,72 +21,29 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Daftar kabupaten di Jawa Tengah
-        $kabupaten = [
-            'Banjarnegara',
-            'Banyumas',
-            'Batang',
-            'Blora',
-            'Boyolali',
-            'Brebes',
-            'Cilacap',
-            'Demak',
-            'Grobogan',
-            'Jepara',
-            'Karanganyar',
-            'Kebumen',
-            'Kendal',
-            'Klaten',
-            'Kudus',
-            'Magelang',
-            'Pati',
-            'Pekalongan',
-            'Pemalang',
-            'Purbalingga',
-            'Purworejo',
-            'Rembang',
-            'Semarang',
-            'Sragen',
-            'Sukoharjo',
-            'Tegal',
-            'Temanggung',
-            'Wonogiri',
-            'Wonosobo',
-        ];
-
-        // Nama kategori lama yang perlu dipertahankan ID-nya
-        $kategoriLama = [
-            'Purworejo' => 'Olahan Khas Purworejo',
-            'Magelang' => 'Olahan Khas Magelang',
+        // Data kategori makanan
+        $daftarKategori = [
+            'Kerupuk',
+            'Keripik',
+            'Kue Tradisional',
+            'Camilan',
+            'Makanan Tradisional',
         ];
 
         $categories = [];
 
-        foreach ($kabupaten as $nama) {
-            $category = Category::where('nama_kategori', $nama)->first();
-
-            if (!$category && isset($kategoriLama[$nama])) {
-                $category = Category::where(
-                    'nama_kategori',
-                    $kategoriLama[$nama]
-                )->first();
-            }
-
-            if (!$category) {
-                $category = new Category();
-            }
-
-            $category->nama_kategori = $nama;
-            $category->deskripsi = 'Aneka jajanan khas daerah ' . $nama . '.';
-            $category->save();
-
-            $categories[$nama] = $category;
+        // Menyimpan kategori ke database
+        foreach ($daftarKategori as $nama) {
+            $categories[$nama] = Category::updateOrCreate(
+                ['nama_kategori' => $nama],
+                ['deskripsi' => 'Aneka produk ' . strtolower($nama) . '.']
+            );
         }
 
-        // Contoh produk
+        // Data produk contoh
         $products = [
             [
-                'category_id' => $categories['Purworejo']->id,
+                'category_id' => $categories['Kerupuk']->id,
                 'nama_produk' => 'Rengginang Ketan Mentah',
                 'tingkat_kematangan' => 'mentah',
                 'masa_simpan' => '6 Bulan suhu ruang',
@@ -95,7 +52,7 @@ class DatabaseSeeder extends Seeder
                 'gambar' => 'products/download.jpeg',
             ],
             [
-                'category_id' => $categories['Purworejo']->id,
+                'category_id' => $categories['Keripik']->id,
                 'nama_produk' => 'Lanting Singkong Original',
                 'tingkat_kematangan' => 'matang',
                 'masa_simpan' => '3 Bulan kemasan kedap udara',
@@ -104,7 +61,7 @@ class DatabaseSeeder extends Seeder
                 'gambar' => 'products/download.jpeg',
             ],
             [
-                'category_id' => $categories['Purworejo']->id,
+                'category_id' => $categories['Camilan']->id,
                 'nama_produk' => 'Geblek Mentah',
                 'tingkat_kematangan' => 'mentah',
                 'masa_simpan' => '2 Hari suhu ruang',
@@ -113,7 +70,7 @@ class DatabaseSeeder extends Seeder
                 'gambar' => 'products/download.jpeg',
             ],
             [
-                'category_id' => $categories['Purworejo']->id,
+                'category_id' => $categories['Makanan Tradisional']->id,
                 'nama_produk' => 'Clorot Khas Purworejo',
                 'tingkat_kematangan' => 'matang',
                 'masa_simpan' => '2 Hari suhu ruang',
@@ -122,7 +79,7 @@ class DatabaseSeeder extends Seeder
                 'gambar' => 'products/download.jpeg',
             ],
             [
-                'category_id' => $categories['Magelang']->id,
+                'category_id' => $categories['Kue Tradisional']->id,
                 'nama_produk' => 'Getuk Trio Magelang',
                 'tingkat_kematangan' => 'matang',
                 'masa_simpan' => '3 Hari suhu ruang',
@@ -131,7 +88,7 @@ class DatabaseSeeder extends Seeder
                 'gambar' => 'products/download.jpeg',
             ],
             [
-                'category_id' => $categories['Magelang']->id,
+                'category_id' => $categories['Camilan']->id,
                 'nama_produk' => 'Tempe Kemul Setengah Matang',
                 'tingkat_kematangan' => 'setengah_matang',
                 'masa_simpan' => '7 Hari freezer',
@@ -140,7 +97,7 @@ class DatabaseSeeder extends Seeder
                 'gambar' => 'products/download.jpeg',
             ],
             [
-                'category_id' => $categories['Magelang']->id,
+                'category_id' => $categories['Makanan Tradisional']->id,
                 'nama_produk' => 'Tape Ketan Magelang',
                 'tingkat_kematangan' => 'matang',
                 'masa_simpan' => '5 Hari lemari pendingin',
@@ -149,7 +106,7 @@ class DatabaseSeeder extends Seeder
                 'gambar' => 'products/download.jpeg',
             ],
             [
-                'category_id' => $categories['Magelang']->id,
+                'category_id' => $categories['Keripik']->id,
                 'nama_produk' => 'Keripik Getuk',
                 'tingkat_kematangan' => 'matang',
                 'masa_simpan' => '3 Bulan kemasan kedap udara',
@@ -159,17 +116,15 @@ class DatabaseSeeder extends Seeder
             ],
         ];
 
+        // Menambahkan produk ke database
         foreach ($products as $product) {
             Product::updateOrCreate(
-                [
-                    'category_id' => $product['category_id'],
-                    'nama_produk' => $product['nama_produk'],
-                ],
+                ['nama_produk' => $product['nama_produk']],
                 $product
             );
         }
 
-        // Data Mitra dan paket bundling contoh
+        // Menjalankan seeder untuk data Mitra dan bundling
         $this->call([
             DemoMitraSeeder::class,
         ]);

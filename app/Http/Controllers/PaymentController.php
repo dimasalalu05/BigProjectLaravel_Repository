@@ -79,6 +79,10 @@ class PaymentController extends Controller
             $payment->paid_at = now();
 
             $payment->save();
+
+            // Ubah status pesanan setelah pembayaran berhasil.
+            $order->status = 'diproses';
+            $order->save();
         });
 
         return redirect()

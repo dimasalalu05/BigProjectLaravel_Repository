@@ -15,6 +15,7 @@ class CartItem extends Model
         'unit_price',
     ];
 
+    // Mengatur tipe data jumlah dan harga barang
     protected function casts(): array
     {
         return [
@@ -23,6 +24,7 @@ class CartItem extends Model
         ];
     }
 
+    // Relasi detail barang dengan keranjang
     public function cart(): BelongsTo
     {
         return $this->belongsTo(Cart::class);

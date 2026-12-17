@@ -6,23 +6,28 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    // Membuat tabel detail keranjang
     public function up(): void
     {
         Schema::create('cart_items', function (Blueprint $table) {
             $table->id();
 
+            // Relasi ke keranjang belanja
             $table->foreignId('cart_id')
                 ->constrained()
                 ->cascadeOnDelete();
 
+            // Menyimpan jenis dan ID barang
             $table->string('item_type');
             $table->unsignedBigInteger('item_id');
 
+            // Jumlah dan harga barang
             $table->unsignedInteger('quantity')->default(1);
             $table->decimal('unit_price', 12, 2);
 
             $table->timestamps();
 
+            // Mencegah barang yang sama tercatat dua kali
             $table->unique([
                 'cart_id',
                 'item_type',
@@ -31,6 +36,7 @@ return new class extends Migration
         });
     }
 
+    // Menghapus tabel detail keranjang
     public function down(): void
     {
         Schema::dropIfExists('cart_items');

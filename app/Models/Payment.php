@@ -16,6 +16,7 @@ class Payment extends Model
         'paid_at',
     ];
 
+    // Mengatur tipe data nominal dan waktu pembayaran
     protected function casts(): array
     {
         return [
@@ -24,6 +25,7 @@ class Payment extends Model
         ];
     }
 
+    // Relasi pembayaran dengan pesanan
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);

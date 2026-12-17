@@ -6,38 +6,40 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+    // Membuat tabel produk
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            // $table->foreignId('category_id')->constrained()->cascadeOnDelete();
 
+            // Relasi kategori produk
             $table->foreignId('category_id')
                 ->nullable()
-                ->constrained()
+                ->constrained('categories')
                 ->nullOnDelete();
 
+            // Relasi produk dengan Mitra
             $table->foreignId('mitra_id')
                 ->nullable()
                 ->constrained('mitras')
                 ->nullOnDelete();
 
             $table->string('nama_produk');
-            $table->enum('tingkat_kematangan', ['mentah', 'setengah_matang', 'matang']);
+            $table->enum('tingkat_kematangan', [
+                'mentah',
+                'setengah_matang',
+                'matang'
+            ]);
             $table->string('masa_simpan')->nullable();
             $table->integer('harga');
             $table->integer('stok')->default(0);
             $table->string('gambar')->nullable();
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+    // Menghapus tabel produk
     public function down(): void
     {
         Schema::dropIfExists('products');

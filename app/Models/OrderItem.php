@@ -18,6 +18,7 @@ class OrderItem extends Model
         'mitra_id',
     ];
 
+    // Mengatur tipe data jumlah dan harga barang
     protected function casts(): array
     {
         return [
@@ -27,11 +28,13 @@ class OrderItem extends Model
         ];
     }
 
+    // Relasi detail pesanan dengan pesanan utama
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
     }
 
+    // Relasi detail pesanan dengan Mitra
     public function mitra(): BelongsTo
     {
         return $this->belongsTo(Mitra::class);

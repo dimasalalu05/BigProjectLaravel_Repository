@@ -10,7 +10,6 @@ class Bundle extends Model
     use HasFactory;
 
     protected $fillable = [
-
         'mitra_id',
         'kode_bundle',
         'nama_bundle',
@@ -18,15 +17,17 @@ class Bundle extends Model
         'deskripsi',
         'harga_bundle',
         'stok',
-        'gambar'
+        'gambar',
     ];
 
+    // Relasi paket bundling dengan produk
     public function products()
     {
         return $this->belongsToMany(Product::class, 'bundle_product')
             ->withPivot('qty');
     }
 
+    // Relasi paket bundling dengan Mitra
     public function mitra()
     {
         return $this->belongsTo(Mitra::class);

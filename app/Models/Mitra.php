@@ -14,22 +14,25 @@ class Mitra extends Model
         'foto',
     ];
 
+    // Relasi Mitra dengan pengguna
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
+    // Relasi Mitra dengan produk
     public function products()
     {
         return $this->hasMany(Product::class);
     }
 
+    // Relasi Mitra dengan paket bundling
     public function bundles()
     {
         return $this->hasMany(Bundle::class);
     }
 
-    // Relasi detail pesanan Mitra
+    // Relasi Mitra dengan detail pesanan
     public function orderItems()
     {
         return $this->hasMany(OrderItem::class);
