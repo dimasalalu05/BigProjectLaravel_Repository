@@ -8,6 +8,10 @@ use App\Http\Controllers\MitraRegistrationController;
 use App\Http\Controllers\DashboardMitraController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\PaymentController;
+
 use App\Models\Bundle;
 use App\Models\Product;
 use App\Models\Category;
@@ -76,4 +80,21 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('categories', CategoryController::class)
         ->except(['show']);
+
+    // Keranjang
+    Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/keranjang', [CartController::class, 'store'])->name('cart.store');
+    Route::put('/keranjang/{cartItem}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/keranjang/{cartItem}', [CartController::class, 'destroy'])->name('cart.destroy');
+
+    // Checkout
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+
+    // Pembayaran
+    Route::get('/pesanan/{id}/pembayaran', [PaymentController::class, 'index'])
+        ->name('payment.index');
+
+    Route::post('/pesanan/{id}/pembayaran', [PaymentController::class, 'pay'])
+        ->name('payment.pay');
 });
