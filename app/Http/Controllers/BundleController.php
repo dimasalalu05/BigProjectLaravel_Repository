@@ -1,6 +1,7 @@
+// Rofiq Muallif
+
 <?php
 
-namespace App\Http\Controllers;
 
 use App\Models\Bundle;
 use App\Models\Product;
