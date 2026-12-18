@@ -1,5 +1,3 @@
-// Rofiq Muallif
-
 <x-app-layout>
     <div class="max-w-7xl mx-auto py-8 px-4">
 
@@ -18,7 +16,7 @@
             </div>
 
             <a href="{{ route('bundles.create') }}"
-                class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg font-medium">
+                class="bg-green-700 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium">
                 + Tambah Paket Bundling
             </a>
 
