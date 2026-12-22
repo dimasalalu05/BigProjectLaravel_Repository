@@ -40,11 +40,11 @@ class BundleFactory extends Factory
 
             // Memilih gambar paket yang tersedia
             'gambar' => fake()->randomElement([
-                'bundles/paket-1.jpeg',
-                'bundles/paket-2.jpeg',
-                'bundles/paket-3.jpeg',
-                'bundles/paket-4.jpeg',
-                'bundles/paket-5.jpeg',
+                'bundles/paket.jpeg',
+                'bundles/paket.jpeg',
+                'bundles/paket.jpeg',
+                'bundles/paket.jpeg',
+                'bundles/paket.jpeg',
             ]),
         ];
     }

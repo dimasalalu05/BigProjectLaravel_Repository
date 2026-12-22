@@ -8,6 +8,7 @@ class Category extends Model
 {
     protected $table = 'categories';
 
+    // Mass asigment
     protected $fillable = [
         'nama_kategori',
         'deskripsi',
