@@ -14,7 +14,7 @@ class Category extends Model
         'deskripsi',
     ];
 
-    // Satu kategori dapat memiliki banyak produk
+    // Satu kategori dapat memiliki banyak produ
     public function products()
     {
         return $this->hasMany(Product::class, 'category_id');
