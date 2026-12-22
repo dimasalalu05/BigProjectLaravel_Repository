@@ -22,7 +22,7 @@
             </h1>
 
             <p class="text-gray-500 mt-1">
-                Selesaikan pembayaran pesanan jajanan daerahmu.
+                yuk selesaikan pembayaran mu.
             </p>
         </div>
 
