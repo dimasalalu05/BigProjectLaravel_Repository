@@ -34,6 +34,7 @@
                         Produk
                     </a>
 
+                    {{-- Pintasan menuju daftar paket bundling di halaman beranda. --}}
                     <a href="{{ route('home') }}#bundling" class="hover:text-green-700">
                         Paket Bundling
                     </a>
@@ -159,6 +160,7 @@
                         </li>
 
                         <li>
+                            {{-- Tautan footer ke bagian paket bundling di halaman utama. --}}
                             <a href="{{ route('home') }}#bundling" class="hover:text-white">
                                 Paket Bundling
                             </a>

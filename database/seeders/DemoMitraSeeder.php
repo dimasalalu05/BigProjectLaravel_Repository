@@ -51,7 +51,7 @@ class DemoMitraSeeder extends Seeder
             $products = $mitra->products()->get();
         }
 
-        // Membuat 5 paket bundling jika belum tersedia
+        // Buat paket contoh sekali saja, dan hanya jika tersedia minimal dua produk.
         if ($mitra->bundles()->doesntExist() && $products->count() >= 2) {
             $bundles = Bundle::factory()
                 ->count(5)
@@ -59,7 +59,7 @@ class DemoMitraSeeder extends Seeder
                     'mitra_id' => $mitra->id,
                 ]);
 
-            // Memasukkan 2-4 produk ke setiap paket bundling
+            // Pilih beberapa produk acak lalu simpan jumlahnya pada tabel pivot.
             foreach ($bundles as $bundle) {
                 $jumlahProduk = min(rand(2, 4), $products->count());
 

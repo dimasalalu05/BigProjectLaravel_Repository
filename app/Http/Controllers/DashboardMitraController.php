@@ -18,7 +18,7 @@ class DashboardMitraController extends Controller
             return redirect()->route('mitra.register');
         }
 
-        // Menghitung jumlah produk dan bundling milik Mitra
+        // Statistik paket dihitung khusus dari relasi milik Mitra login.
         $jumlahProduk = $mitra->products()->count();
         $jumlahBundle = $mitra->bundles()->count();
 

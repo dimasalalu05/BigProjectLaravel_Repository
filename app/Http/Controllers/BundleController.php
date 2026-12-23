@@ -20,6 +20,7 @@ class BundleController extends Controller
             return redirect()->route('mitra.register');
         }
 
+        // Batasi daftar paket ke Mitra login, lalu izinkan pencarian dan filter.
         $search = $request->input('search');
         $kategori = $request->input('kategori');
 
@@ -52,7 +53,7 @@ class BundleController extends Controller
             return redirect()->route('mitra.register');
         }
 
-        // Mengambil produk milik Mitra yang sedang login
+        // Pilihan isi paket hanya boleh berasal dari produk Mitra yang login.
         $products = $mitra->products()->get();
 
         return view('bundles.create', compact('products'));
@@ -67,7 +68,7 @@ class BundleController extends Controller
             return redirect()->route('mitra.register');
         }
 
-        // Memeriksa data yang dikirim dari form
+        // Validasi juga memastikan setiap produk milik Mitra dan qty minimal satu.
         $validatedData = $request->validate([
             'kode_bundle' => 'required|unique:bundles,kode_bundle',
             'nama_bundle' => 'required|string|max:255',
@@ -92,14 +93,14 @@ class BundleController extends Controller
             $validatedData['gambar'] = $request->file('gambar')->store('bundles', 'public');
         }
 
-        // Memisahkan data produk dari data bundle
+        // Data produk disimpan pada tabel pivot, bukan sebagai kolom tabel bundles.
         $products = $validatedData['products'];
         unset($validatedData['products']);
 
         // Menyimpan bundle sebagai milik Mitra yang login
         $bundle = $mitra->bundles()->create($validatedData);
 
-        // Menghubungkan produk dengan bundle beserta jumlahnya
+        // Bentuk data pivot: ID produk menjadi kunci dan qty menjadi atributnya.
         $syncData = [];
 
         foreach ($products as $product) {
@@ -138,7 +139,7 @@ class BundleController extends Controller
             return redirect()->route('mitra.register');
         }
 
-        // Mengambil bundle milik Mitra berdasarkan ID
+        // Scope ke relasi Mitra agar paket milik Mitra lain tidak dapat diedit.
         $bundle = $mitra->bundles()->with('products')->findOrFail($id);
 
         // Mengambil produk milik Mitra yang sedang login
@@ -156,7 +157,7 @@ class BundleController extends Controller
             return redirect()->route('mitra.register');
         }
 
-        // Memastikan bundle merupakan milik Mitra yang login
+        // Cari paket melalui relasi Mitra untuk membatasi hak ubah pemiliknya.
         $bundle = $mitra->bundles()->findOrFail($id);
 
         // Memeriksa data yang akan diperbarui
@@ -181,7 +182,7 @@ class BundleController extends Controller
             'products.*.qty' => 'required|integer|min:1',
         ]);
 
-        // Mengganti gambar jika ada gambar baru
+        // Gambar lama dipertahankan jika form tidak mengirim gambar pengganti.
         if ($request->hasFile('gambar')) {
             $validated['gambar'] = $request->file('gambar')->store('bundles', 'public');
         }
@@ -199,7 +200,7 @@ class BundleController extends Controller
         //     $syncData[$product['id']] = ['qty' => $product['qty']];
         // }
 
-        // Memperbarui hubungan produk dengan bundle
+        // sync mengganti isi paket agar sesuai seluruh pilihan terbaru dari form.
         foreach ($products as $product) {
             $syncData[$product['id']] = [
                 'qty' => $product['qty']
@@ -214,12 +215,12 @@ class BundleController extends Controller
     // Menghapus paket bundling
     public function destroy(Bundle $bundle)
     {
-        // Menghapus gambar dari penyimpanan jika ada
+        // Hapus file gambar agar tidak tertinggal setelah record paket dihapus.
         if ($bundle->gambar) {
             Storage::disk('public')->delete($bundle->gambar);
         }
 
-        // Menghapus hubungan bundle dengan produk
+        // Lepas baris pivot terlebih dahulu, lalu hapus data paketnya.
         $bundle->products()->detach();
 
         // Menghapus data bundle

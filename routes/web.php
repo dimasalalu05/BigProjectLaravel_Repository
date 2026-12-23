@@ -63,7 +63,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Route yang hanya bisa diakses setelah login
 Route::middleware('auth')->group(function () {
 
-    // CRUD paket bundling
+    // Halaman daftar, detail, tambah, ubah, dan hapus paket milik Mitra login.
     Route::resource('bundles', BundleController::class);
 
     // Pendaftaran Mitra

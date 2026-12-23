@@ -44,7 +44,7 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
-    // Relasi pesanan dengan detail barang
+    // Satu pesanan memiliki beberapa baris detail produk atau paket bundling.
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);

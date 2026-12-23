@@ -124,7 +124,7 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // Menjalankan seeder untuk data Mitra dan bundling
+        // Seeder Mitra juga membuat data contoh paket dan menghubungkannya ke produk.
         $this->call([
             DemoMitraSeeder::class,
         ]);

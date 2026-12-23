@@ -15,6 +15,7 @@ class CartItem extends Model
         'unit_price',
     ];
 
+    // item_type + item_id menunjuk ke produk atau paket tanpa foreign key khusus.
     // Mengatur tipe data jumlah dan harga barang
     protected function casts(): array
     {

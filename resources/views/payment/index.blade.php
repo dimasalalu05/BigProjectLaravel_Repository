@@ -107,7 +107,7 @@
                 <div class="text-5xl mb-4">✓</div>
 
                 <h2 class="text-xl font-bold text-green-700">
-                    Pembayaran Berhasil!
+                    Pembayaran Berhasill!
                 </h2>
 
                 <p class="text-gray-500 mt-2">

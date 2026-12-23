@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Membuat tabel paket bundling
+    // Tabel utama menyimpan identitas, harga, stok, gambar, dan pemilik paket.
     public function up(): void
     {
         Schema::create('bundles', function (Blueprint $table) {

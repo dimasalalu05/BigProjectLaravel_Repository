@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class CartController extends Controller
 {
-    // Mengambil data produk atau bundle berdasarkan jenis dan ID
+    // Keranjang menyimpan item_type/item_id, jadi tipe menentukan tabel pencarian.
     private function resolveItem(string $type, int $id)
     {
         if ($type === 'product') {
@@ -26,7 +26,7 @@ class CartController extends Controller
         abort(404);
     }
 
-    // Mengambil nama barang sesuai jenisnya
+    // Seragamkan nama produk dan paket untuk ditampilkan di keranjang.
     private function getItemName($item, string $type): string
     {
         return $type === 'product'
@@ -34,7 +34,7 @@ class CartController extends Controller
             : $item->nama_bundle;
     }
 
-    // Mengambil harga barang sesuai jenisnya
+    // Ambil harga dari kolom yang sesuai dengan tipe item di katalog.
     private function getItemPrice($item, string $type): int
     {
         return $type === 'product'
@@ -54,7 +54,7 @@ class CartController extends Controller
 
         $items = $cart->items;
 
-        // Menyiapkan nama, harga, dan subtotal setiap barang
+        // Lengkapi setiap baris keranjang dengan data tampilan dari katalog.
         foreach ($items as $cartItem) {
             $catalogItem = $this->resolveItem(
                 $cartItem->item_type,
@@ -120,7 +120,7 @@ class CartController extends Controller
             $newQuantity = $validated['quantity']
                 + ($cartItem?->quantity ?? 0);
 
-            // Memeriksa ketersediaan stok
+            // Stok paket diperiksa dari stok bundle, bukan stok tiap komponennya.
             if ($newQuantity > $item->stok) {
                 throw \Illuminate\Validation\ValidationException::withMessages([
                     'quantity' => 'Stok barang tidak mencukupi.',

@@ -32,7 +32,7 @@ return new class extends Migration
             $table->string('phone_number')->nullable();
             $table->text('shipping_address')->nullable();
 
-            // Relasi produk atau paket bundling
+            // Referensi langsung katalog; alur checkout saat ini menyimpan detail di order_items.
             $table->foreignId('product_id')
                 ->nullable()
                 ->constrained('products')

@@ -17,11 +17,11 @@ return new class extends Migration
                 ->constrained()
                 ->cascadeOnDelete();
 
-            // Menyimpan jenis dan ID barang
+            // Pasangan ini menunjuk ke record products atau bundles sesuai item_type.
             $table->string('item_type');
             $table->unsignedBigInteger('item_id');
 
-            // Jumlah dan harga barang
+            // Harga dicatat saat item masuk keranjang; quantity adalah jumlah paket/item.
             $table->unsignedInteger('quantity')->default(1);
             $table->decimal('unit_price', 12, 2);
 

@@ -29,7 +29,7 @@ class CheckoutController extends Controller
         $items = $cart->items;
         $total = 0;
 
-        // Memeriksa barang dan menghitung total belanja
+        // item_type membedakan pencarian produk dan paket sebelum checkout.
         foreach ($items as $item) {
             if ($item->item_type === 'product') {
                 $catalogItem = Product::find($item->item_id);
@@ -102,7 +102,7 @@ class CheckoutController extends Controller
             $subtotal = 0;
             $orderDetails = [];
 
-            // Periksa barang dan stok terbaru
+            // Kunci record katalog dan cek ulang stok untuk menghindari overselling.
             foreach ($cartItems as $cartItem) {
 
                 if ($cartItem->item_type === 'product') {
@@ -155,7 +155,7 @@ class CheckoutController extends Controller
                     'mitra_id' => $catalogItem->mitra_id,
                 ];
 
-                // Kurangi stok barang
+                // Pembelian paket mengurangi stok paket sebagai satu barang jual.
                 $catalogItem->decrement('stok', $cartItem->quantity);
             }
 
@@ -185,7 +185,7 @@ class CheckoutController extends Controller
                 'status' => 'pending',
             ]);
 
-            // Simpan setiap barang dalam rincian pesanan
+            // Simpan detail bertipe product/bundle beserta snapshot harga dan nama.
             foreach ($orderDetails as $detail) {
                 $order->items()->create($detail);
             }

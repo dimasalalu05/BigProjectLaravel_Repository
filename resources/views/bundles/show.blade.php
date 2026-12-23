@@ -5,6 +5,7 @@
             <a href="{{ route('bundles.index') }}" class="text-sm text-gray-600 hover:underline">&larr; Kembali</a>
         </div>
 
+        {{-- Ringkasan satu paket: gambar, atribut, isi produk, harga, dan stok. --}}
         <div class="bg-white shadow rounded-lg overflow-hidden">
             @if($bundle->gambar)
                 <img src="{{ asset('storage/' . $bundle->gambar) }}" alt="{{ $bundle->nama_bundle }}" class="w-full h-64 object-cover">
@@ -25,6 +26,7 @@
 
                 <div class="border-t pt-4">
                     <h3 class="font-semibold text-gray-800 mb-2">Daftar Isi Jajanan:</h3>
+                    {{-- qty berasal dari kolom pivot bundle_product, bukan stok produk. --}}
                     <ul class="divide-y divide-gray-200 text-sm">
                         @foreach($bundle->products as $prod)
                             <li class="py-2 flex justify-between">

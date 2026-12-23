@@ -147,7 +147,7 @@ class ProductController extends Controller
             Storage::disk('public')->delete($product->gambar);
         }
 
-        // Hapus hubungan dengan bundle
+        // Hapus keanggotaan produk dari semua paket sebelum produk dihapus.
         $product->bundles()->detach();
 
         $product->delete();

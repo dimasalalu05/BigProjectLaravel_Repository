@@ -231,8 +231,7 @@
 
 
 
-    {{-- DAFTAR PAKET BUNDLING --}}
-    {{-- Menampilkan paket gabungan beberapa produk dari Mitra --}}
+    {{-- Paket dijual sebagai satu item katalog, dengan produk penyusunnya sebagai informasi isi. --}}
     <section id="bundling" class="mb-10">
 
         <div class="mb-6">
@@ -294,7 +293,7 @@
 
 
                         {{-- ISI PAKET --}}
-                        {{-- Menampilkan maksimal tiga produk yang terdapat dalam paket --}}
+                        {{-- Tampilkan maksimal tiga isi paket agar kartu tetap ringkas. --}}
                         <div class="border-t border-gray-100 pt-3 mb-3">
 
                             <p class="text-sm font-medium text-gray-700 mb-2">
@@ -357,7 +356,7 @@
                                 <form action="{{ route('cart.store') }}" method="POST">
                                     @csrf
 
-                                    {{-- Mengirim identitas paket dan jumlah pembelian --}}
+                                    {{-- item_type membedakan paket dari produk saat diproses CartController. --}}
                                     <input type="hidden" name="item_type" value="bundle">
                                     <input type="hidden" name="item_id" value="{{ $bundle->id }}">
                                     <input type="hidden" name="quantity" value="1">

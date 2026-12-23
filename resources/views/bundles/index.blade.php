@@ -29,7 +29,7 @@
             </div>
         @endif
 
-        {{-- Pencarian dan Filter --}}
+        {{-- Pencarian nama/kode dan filter kategori kematangan dikirim sebagai query string. --}}
         <form method="GET" action="{{ route('bundles.index') }}" class="flex flex-wrap gap-3 mb-6">
 
             <input type="text" name="search" value="{{ $search }}" placeholder="Cari kode atau nama paket..."
@@ -56,7 +56,7 @@
 
         </form>
 
-        {{-- Tabel Data --}}
+        {{-- Tabel merangkum identitas, isi pivot, harga, stok, dan aksi CRUD tiap paket. --}}
         <div class="bg-white shadow rounded-lg overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200">
 
@@ -135,7 +135,7 @@
             </table>
         </div>
 
-        {{-- Pagination --}}
+        {{-- Tautan halaman berikutnya dibuat oleh paginator dari controller. --}}
         <div class="mt-4">
             {{ $bundles->links() }}
         </div>

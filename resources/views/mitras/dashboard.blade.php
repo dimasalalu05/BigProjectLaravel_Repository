@@ -59,7 +59,7 @@
                 </div>
             </div>
 
-            {{-- Jumlah paket bundling milik Mitra --}}
+            {{-- Angka ini berasal dari jumlah relasi bundles milik Mitra yang login. --}}
             <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
                 <div class="flex items-center justify-between">
                     <div>
@@ -183,7 +183,7 @@
                     </a>
                 </div>
 
-                {{-- Menu pengelolaan paket bundling --}}
+                {{-- Akses ke daftar untuk membuat, melihat, mengubah, dan menghapus paket. --}}
                 <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
                     <div class="w-11 h-11 bg-amber-50 rounded-lg flex items-center justify-center mb-4">
                         <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">

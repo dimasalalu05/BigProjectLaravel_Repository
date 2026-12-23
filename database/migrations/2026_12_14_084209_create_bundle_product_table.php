@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Membuat tabel penghubung produk dan bundling
+    // Tabel pivot merekam produk penyusun tiap paket dan jumlah per produk.
     public function up(): void
     {
         Schema::create('bundle_product', function (Blueprint $table) {

@@ -46,6 +46,7 @@
 
                 <div class="lg:col-span-2 space-y-4">
 
+                    {{-- Item dapat berupa produk atau paket; nama/tipe sudah disiapkan controller. --}}
                     @foreach ($items as $item)
                         <div class="bg-white rounded-xl shadow-sm p-5">
 
@@ -60,6 +61,7 @@
                                         {{ $item->item_type === 'product' ? 'Produk' : 'Paket Bundling' }}
                                     </p>
 
+                                    {{-- Harga satuan tersimpan ketika item dimasukkan ke keranjang. --}}
                                     <p class="text-green-700 font-semibold mt-2">
                                         Rp {{ number_format($item->unit_price, 0, ',', '.') }}
                                     </p>

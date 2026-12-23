@@ -8,6 +8,7 @@ class BundleFactory extends Factory
 {
     public function definition(): array
     {
+        // Data paket contoh untuk seeder dan pengujian; produk penyusunnya dihubungkan terpisah.
         return [
             // Membuat kode bundling secara acak dan unik
             'kode_bundle' => fake()->unique()->bothify('BDL-####'),

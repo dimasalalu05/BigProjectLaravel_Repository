@@ -18,6 +18,7 @@ class OrderItem extends Model
         'mitra_id',
     ];
 
+    // Detail pesanan menyimpan tipe/ID serta snapshot nama dan harga saat checkout.
     // Mengatur tipe data jumlah dan harga barang
     protected function casts(): array
     {

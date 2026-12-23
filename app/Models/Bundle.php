@@ -9,6 +9,7 @@ class Bundle extends Model
 {
     use HasFactory;
 
+    // Kolom paket yang boleh diisi melalui proses simpan dan update.
     protected $fillable = [
         'mitra_id',
         'kode_bundle',
@@ -20,14 +21,14 @@ class Bundle extends Model
         'gambar',
     ];
 
-    // Relasi paket bundling dengan produk
+    // Isi paket berada di tabel penghubung; qty menyimpan jumlah tiap produk.
     public function products()
     {
         return $this->belongsToMany(Product::class, 'bundle_product')
             ->withPivot('qty');
     }
 
-    // Relasi paket bundling dengan Mitra
+    // Setiap paket dimiliki satu Mitra melalui kolom mitra_id.
     public function mitra()
     {
         return $this->belongsTo(Mitra::class);

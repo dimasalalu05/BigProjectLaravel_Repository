@@ -26,7 +26,7 @@ class Product extends Model
         return $this->belongsTo(Category::class);
     }
 
-    // Relasi produk dengan paket bundling
+    // Satu produk dapat dimasukkan ke banyak paket; qty berasal dari tabel pivot.
     public function bundles()
     {
         return $this->belongsToMany(Bundle::class, 'bundle_product')

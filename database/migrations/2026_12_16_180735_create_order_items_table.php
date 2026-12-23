@@ -17,11 +17,11 @@ return new class extends Migration
                 ->constrained()
                 ->cascadeOnDelete();
 
-            // Jenis dan ID barang yang dipesan
+            // Tipe dan ID katalog membedakan produk dengan paket tanpa FK ganda.
             $table->string('item_type');
             $table->unsignedBigInteger('item_id');
 
-            // Menyimpan informasi barang saat transaksi
+            // Snapshot ini menjaga rincian transaksi walau data katalog berubah nanti.
             $table->string('item_name');
             $table->unsignedInteger('quantity');
             $table->decimal('unit_price', 12, 2);

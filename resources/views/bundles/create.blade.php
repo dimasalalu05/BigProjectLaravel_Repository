@@ -15,6 +15,7 @@
             </div>
         @endif
 
+        {{-- Form mengirim data paket serta daftar produk/qty ke BundleController@store. --}}
         <form action="{{ route('bundles.store') }}" method="POST" enctype="multipart/form-data" class="bg-white shadow rounded-lg p-6 space-y-5">
             @csrf
 
@@ -67,7 +68,7 @@
                 <input type="file" name="gambar" accept="image/*" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
             </div>
 
-            <!-- Bagian Dinamis Vue.js: Isi Produk Jajanan -->
+            <!-- Vue mengelola baris produk; nama products[index][...] mengikuti validasi controller. -->
             <div class="border-t pt-5">
                 <div class="flex justify-between items-center mb-3">
                     <h2 class="text-lg font-semibold text-gray-800">Isi Jajanan dalam Paket</h2>
@@ -97,7 +98,7 @@
                     </button>
                 </div>
 
-                <!-- Ringkasan Kalkulasi Harga Otomatis (Vue.js) -->
+                <!-- Ringkasan harga sisi browser; harga paket tetap dikirim sebagai input biasa. -->
                 <div class="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg text-sm space-y-1">
                     <div class="flex justify-between">
                         <span class="text-gray-600">Total Harga Satuan Normal:</span>
@@ -132,6 +133,7 @@
         createApp({
             data() {
                 return {
+                    // Produk berasal dari Mitra login; item menyimpan pilihan produk dan jumlahnya.
                     allProducts: @json($products),
                     hargaBundle: {{ old('harga_bundle', 0) }},
                     items: [
@@ -140,6 +142,7 @@
                 }
             },
             computed: {
+                // Total normal menghitung harga setiap produk dikali qty dalam paket.
                 totalNormal() {
                     return this.items.reduce((sum, item) => {
                         const found = this.allProducts.find(p => p.id === item.id);
@@ -147,6 +150,7 @@
                     }, 0);
                 },
                 selisihHemat() {
+                    // Nilai positif berarti harga paket di bawah total harga normal.
                     return this.totalNormal - (this.hargaBundle || 0);
                 }
             },

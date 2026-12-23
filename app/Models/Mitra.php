@@ -26,7 +26,7 @@ class Mitra extends Model
         return $this->hasMany(Product::class);
     }
 
-    // Relasi Mitra dengan paket bundling
+    // Daftar semua paket bundling yang dibuat dan dimiliki Mitra ini.
     public function bundles()
     {
         return $this->hasMany(Bundle::class);

@@ -15,6 +15,7 @@
             </div>
         @endif
 
+        {{-- Form mengirim perubahan atribut paket dan seluruh relasi produk terpilih. --}}
         <form action="{{ route('bundles.update', $bundle) }}" method="POST" enctype="multipart/form-data" class="bg-white shadow rounded-lg p-6 space-y-5">
             @csrf
             @method('PUT')
@@ -71,7 +72,7 @@
                 <input type="file" name="gambar" accept="image/*" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
             </div>
 
-            <!-- Bagian Dinamis Vue.js: Edit Isi Produk Jajanan -->
+            <!-- Vue memuat isi pivot saat ini dan mengizinkan daftar produk/qty diubah. -->
             <div class="border-t pt-5">
                 <div class="flex justify-between items-center mb-3">
                     <h2 class="text-lg font-semibold text-gray-800">Isi Jajanan dalam Paket</h2>
@@ -135,6 +136,7 @@
         createApp({
             data() {
                 return {
+                    // Data awal mempertahankan produk dan qty yang sudah tersimpan.
                     allProducts: @json($products),
                     hargaBundle: {{ old('harga_bundle', $bundle->harga_bundle) }},
                     items: @json($bundle->products->map(fn($p) => ['id' => $p->id, 'qty' => $p->pivot->qty])->values())
@@ -146,6 +148,7 @@
                 }
             },
             computed: {
+                // Hitung pembanding harga dari produk yang dipilih, bukan harga paket.
                 totalNormal() {
                     return this.items.reduce((sum, item) => {
                         const found = this.allProducts.find(p => p.id === item.id);
